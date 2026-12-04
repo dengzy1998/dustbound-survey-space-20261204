@@ -1,0 +1,182 @@
+/* DUSTBOUND SURVEY — style.css
+   One job: the interface around the canvas. Warm desert palette, high contrast,
+   big readable type: the cover screenshot must read at 384 px wide. */
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html, body { height: 100%; }
+
+body {
+  background: #2b1608;
+  color: #fff3dd;
+  font-family: Verdana, Geneva, sans-serif;
+  font-size: 14px;
+}
+
+#app { width: 1280px; margin: 0 auto; }
+
+/* --- Title bar: game name + totals + clock --- */
+#titlebar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  background: #1d0e04;
+  border-bottom: 3px solid #ff7a3c;
+  padding: 8px 14px;
+}
+.game-title { font-size: 20px; font-weight: bold; color: #ffd54a; letter-spacing: 1px; }
+.planet { font-size: 12px; color: #ffd9a8; }
+.title-totals { font-size: 13px; font-weight: bold; color: #ffe9c9; white-space: nowrap; }
+.title-right { font-size: 13px; color: #ffd9a8; white-space: nowrap; }
+
+/* --- Stage: canvas left, panels right --- */
+#stage { display: flex; gap: 10px; padding: 10px; }
+
+#scene-wrap { position: relative; width: 860px; flex: none; }
+#scene { display: block; width: 860px; height: 470px; background: #ffd9a8; border: 2px solid #5a2c08; }
+
+/* HUD: four boxes across the top of the scene */
+#hud {
+  position: absolute; top: 8px; left: 8px; right: 8px;
+  display: flex; gap: 8px;
+}
+.hud-box {
+  flex: 1;
+  background: rgba(20, 10, 2, 0.78);
+  border: 1px solid #ffb37a;
+  border-radius: 6px;
+  padding: 6px 10px;
+  display: flex; align-items: baseline; gap: 8px;
+}
+.hud-label { font-size: 11px; font-weight: bold; color: #ffb37a; letter-spacing: 1px; }
+.hud-big { font-size: 20px; font-weight: bold; color: #fff3dd; }
+.bar { flex: 1; height: 8px; background: #5a2c08; border-radius: 4px; overflow: hidden; }
+#power-fill { height: 100%; width: 100%; background: #7fd67f; }
+
+/* Banner + scan line: centred messages over the scene */
+#banner, #scanline {
+  position: absolute; left: 50%; transform: translateX(-50%);
+  background: rgba(20, 10, 2, 0.88);
+  border: 2px solid #ffd54a;
+  border-radius: 6px;
+  color: #ffe9c9;
+  font-weight: bold;
+  padding: 8px 16px;
+  max-width: 780px;
+  text-align: center;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+#banner { top: 64px; font-size: 15px; }
+#scanline { top: 108px; font-size: 14px; border-color: #7fb3e8; color: #d8ecff; }
+
+/* Route dots along the bottom of the scene */
+#route-dots {
+  position: absolute; bottom: 8px; left: 8px; right: 8px;
+  display: flex; gap: 4px; align-items: center;
+  background: rgba(20, 10, 2, 0.72);
+  border-radius: 6px;
+  padding: 5px 8px;
+}
+.dot {
+  width: 24px; height: 24px; line-height: 24px; text-align: center;
+  border-radius: 50%;
+  background: #5a2c08; color: #ffd9a8;
+  font-size: 12px; font-weight: bold;
+  border: 2px solid #8a5a30;
+}
+.dot.surveyed { background: #2f7d32; color: #e8ffe8; border-color: #7fd67f; }
+.dot.done { background: #ff7a3c; color: #fff; border-color: #ffd54a; }
+.dot.next { background: #ffd54a; color: #2b1608; border-color: #fff3dd; }
+.dots-label { margin-left: auto; font-size: 11px; color: #ffd9a8; }
+
+/* --- Side panels --- */
+#side { flex: 1; display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+.panel {
+  background: #3a1e08;
+  border: 1px solid #8a5a30;
+  border-radius: 8px;
+  padding: 10px 12px;
+}
+.panel h2 { font-size: 12px; color: #ffb37a; letter-spacing: 1px; margin-bottom: 6px; }
+
+.rule-text { font-size: 15px; font-weight: bold; color: #ffd54a; }
+.rule-math { font-size: 14px; font-weight: bold; color: #fff3dd; margin-top: 4px; }
+
+.site-name { font-size: 16px; font-weight: bold; color: #ffe9c9; }
+.site-shape { font-size: 12px; color: #ffd9a8; margin-top: 2px; }
+.site-note { font-size: 12px; color: #fff3dd; margin-top: 6px; line-height: 1.45; }
+.site-yield { font-size: 13px; font-weight: bold; color: #ffd54a; margin-top: 6px; }
+.site-status { font-size: 12px; font-weight: bold; color: #7fd67f; margin-top: 4px; }
+.muted { color: #c9a582; font-size: 12px; line-height: 1.45; }
+
+#log { list-style: none; }
+#log li {
+  font-size: 12px; line-height: 1.45; color: #ffe9c9;
+  border-bottom: 1px solid #5a2c08; padding: 4px 0;
+}
+#log li b { color: #ffb37a; margin-right: 4px; }
+
+.controls { font-size: 12px; line-height: 1.5; color: #ffe9c9; }
+.buttons { display: flex; gap: 6px; margin-top: 8px; }
+button {
+  background: #ff7a3c; color: #fff; border: none; border-radius: 6px;
+  font-family: Verdana, sans-serif; font-size: 13px; font-weight: bold;
+  padding: 8px 12px; cursor: pointer;
+}
+button:hover { background: #ff8f56; }
+#hazard-now { margin-top: 8px; font-size: 12px; }
+.hazard-warn { color: #ffb37a; font-weight: bold; }
+
+/* --- ATLAS overlay: census + standings --- */
+#atlas, #complete, #brief {
+  position: fixed; inset: 0; z-index: 10;
+  background: rgba(20, 10, 2, 0.82);
+  display: flex; align-items: center; justify-content: center;
+}
+#atlas-inner, #brief-inner {
+  background: #2b1608;
+  border: 2px solid #ff7a3c;
+  border-radius: 10px;
+  padding: 18px 22px;
+  max-width: 1180px;
+  max-height: 660px;
+  overflow: auto;
+}
+#complete-inner {
+  background: #2b1608;
+  border: 2px solid #ff7a3c;
+  border-radius: 10px;
+  padding: 18px 22px;
+  max-width: 820px;
+  max-height: 660px;
+  overflow: auto;
+}
+#atlas-head { display: flex; justify-content: space-between; align-items: center; }
+#atlas-head h2, #complete-inner h2, #brief-inner h1 { color: #ffd54a; font-size: 20px; }
+#atlas-cols { display: flex; gap: 24px; margin-top: 12px; }
+#atlas-cols h3 { font-size: 13px; color: #ffb37a; margin-bottom: 6px; }
+table { border-collapse: collapse; font-size: 12px; }
+td, th { border: 1px solid #8a5a30; padding: 4px 8px; text-align: left; white-space: nowrap; }
+th { background: #5a2c08; color: #ffd54a; }
+tr.you-row td { background: #5a2c08; color: #ffd54a; font-weight: bold; }
+#atlas-foot { margin-top: 12px; font-size: 12px; font-weight: bold; color: #ffe9c9; }
+
+#complete-inner p { margin: 10px 0; line-height: 1.5; }
+#complete-inner button, #brief-inner button { margin-top: 12px; font-size: 15px; padding: 10px 18px; }
+
+#brief-inner { text-align: center; max-width: 760px; }
+#brief-inner p { margin: 10px 0; line-height: 1.55; font-size: 14px; }
+.brief-sub { color: #ffb37a; font-weight: bold; }
+.brief-rule { color: #ffd54a; font-weight: bold; font-size: 15px; }
+.brief-keys { color: #c9a582; font-size: 12px; }
+
+.hidden { display: none !important; }
+
+#selftest-results {
+  position: fixed; left: 0; bottom: 0; z-index: 20;
+  background: #fff; color: #000; font-size: 10px;
+  max-height: 200px; overflow: auto; padding: 4px;
+}
